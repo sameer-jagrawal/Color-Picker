@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <title>Document</title>
+    <style>
+        .main {
+            background-color: azure;
+            display: flex;
+            flex-wrap: wrap;
+            position: relative;
+
+
+        }
+
+        .div {
+            width: 200px;
+            height: 200px;
+            border: 1px solid black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transform: scale(1);
+            transition: 3000ms;
+
+        }
+
+        .pop-up-box {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            transform: scale(0);
+            transition: 700ms ease;
+            z-index: 99344339;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            color: white;
+            font-size: 50px;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            font-style: italic;
+
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main">
+        <div class="pop-up-box">copied!</div>
+    </div>
+
+</body>
+
+<script>
+    let maindiv = document.querySelector(".main")
+    let pop_up = document.querySelector(".pop-up-box")
+    // console.log(maindiv)
+    for (i = 0; i <= 100; i++) {
+        let boxdiv = document.createElement("div");
+        boxdiv.classList.add("div");
+        // console.log(boxdiv)
+        maindiv.append(boxdiv)
+
+        let r = Math.floor(Math.random() * 256).toString(16).padStart(2, "0");
+        let g = Math.floor(Math.random() * 256).toString(16).padStart(2, "0");
+        let b = Math.floor(Math.random() * 256).toString(16).padStart(2, "0");
+
+        // console.log("#" + r + g + b);
+        // console.log(r, g, b);
+        let newhaxcode = "#" + r + g + b;
+        boxdiv.style.background = newhaxcode;
+        boxdiv.innerText = newhaxcode;
+
+        // let text = "copy"
+        let clickSound = new Audio("music.mp3");
+        // clickSound.preload = "auto";
+        // clickSound.volume = 0.7;
+        boxdiv.innerText = newhaxcode
+
+        boxdiv.addEventListener("click",
+            function () {
+
+                clickSound.currentTime = 0;
+                clickSound.play()
+                navigator.clipboard.writeText(newhaxcode);
+                pop_up.style.background = newhaxcode;
+                pop_up.style.transform = "scale(1)"
+
+                setTimeout(() => {
+                    pop_up.style.transform = "scale(0)"
+                }, 1000);
+            }
+        )
+
+        boxdiv.addEventListener("mouseenter",
+            function () {
+                boxdiv.innerText = "copy"
+                setTimeout(() => {
+                    boxdiv.innerText = newhaxcode
+                }, 600);
+            }
+
+        )
+
+        pop_up.addEventListener("click",
+            function () {
+                pop_up.style.transform = "scale(0)"
+            }
+        )
+    }
+</script>
+
+</html>
